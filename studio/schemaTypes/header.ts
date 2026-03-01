@@ -25,6 +25,11 @@ export const header = defineType({
       icon: ComponentIcon,
     },
     {
+      name: "content",
+      title: "Content",
+      icon: ComponentIcon,
+    },
+    {
       name: "navigation",
       title: "Navegação",
       icon: MenuIcon,
@@ -206,6 +211,75 @@ export const header = defineType({
               };
             },
           },
+        }),
+      ],
+    }),
+    defineField({
+  name: "primaryNavigation",
+  title: "Primary Navigation",
+  type: "array",
+  group: "navigation",
+  of: [
+    defineArrayMember({
+      type: "object",
+      name: "primaryNavItem",
+      title: "Primary Nav Item",
+      fields: [
+        {
+          name: "title",
+          type: "string",
+          validation: (rule) => rule.required(),
+        },
+        {
+          name: "href",
+          type: "string",
+          validation: (rule) => rule.required(),
+        },
+        {
+          name: "items",
+          title: "Dropdown Items",
+          type: "array",
+          of: [
+            defineArrayMember({
+              type: "object",
+              name: "subItem",
+              title: "Sub-item",
+              fields: [
+                { name: "title", type: "string", validation: (r) => r.required() },
+                { name: "href", type: "string", validation: (r) => r.required() },
+              ],
+            }),
+          ],
+        },
+      ],
+    }),
+  ],
+}),
+    defineField({
+      name: "announcement",
+      title: "Announcement",
+      type: "array",
+      description: "Carousel of images with optional links displayed between header and primary navigation",
+      group: "content",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "announcementTile",
+          title: "Tile",
+          fields: [
+            defineField({
+              name: "image",
+              type: "image",
+              options: { hotspot: true },
+            }),
+            defineField({
+              name: "href",
+              title: "Link URL",
+              type: "url",
+              validation: (rule) =>
+                rule.uri({ allowRelative: true, scheme: ["http", "https"] }),
+            }),
+          ],
         }),
       ],
     }),

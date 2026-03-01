@@ -21,6 +21,29 @@ export const LAYOUT_HEADER_QUERY = defineQuery(`*[
     },
     _key
   },
+  primaryNavigation[]{             // <-- new main services menu
+    title,
+    href,
+    items[]{
+      title,
+      href,
+      _key
+    },
+    _key
+  },
+  announcement[]{
+    image{
+      asset->{
+        _id,
+        url
+      },
+      hotspot,
+      crop,
+      alt,
+      _type
+    },
+    href
+  },
   ctaButtons[]{
     label,
     url,

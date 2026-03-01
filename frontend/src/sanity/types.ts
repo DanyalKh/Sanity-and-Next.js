@@ -637,12 +637,37 @@ export type Header = {
     _type: "navigationItem";
     _key: string;
   }>;
+  primaryNavigation?: Array<{
+    title?: string;
+    href?: string;
+    items?: Array<{
+      title?: string;
+      href?: string;
+      _key: string;
+    }>;
+    _key: string;
+  }>;
   ctaButtons?: Array<{
     label?: string;
     url?: string;
     variant?: "default" | "outline" | "secondary" | "ghost" | "link";
     _type: "button";
     _key: string;
+  }>;
+  announcement?: Array<{
+    image?: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+    href?: string;
   }>;
   dropdownCTALabel?: string;
   dropdownCTAUrl?: string;
@@ -1059,6 +1084,31 @@ export type LAYOUT_HEADER_QUERYResult = {
       _key: string;
     }> | null;
     _key: string;
+  }> | null;
+  primaryNavigation: Array<{
+    title: string | null;
+    href: string | null;
+    items: Array<{
+      title: string | null;
+      href: string | null;
+      _key: string;
+    }> | null;
+    _key: string;
+  }> | null;
+  announcement: Array<{
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+    href: string | null;
   }> | null;
   ctaButtons: Array<{
     label: string | null;
