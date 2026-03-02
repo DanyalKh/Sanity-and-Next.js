@@ -256,6 +256,35 @@ export const header = defineType({
   ],
 }),
     defineField({
+      name: "featureBadges",
+      title: "Feature Badges",
+      type: "array",
+      description: "Display highlighted features or statistics in a row (e.g., '40 Years Experience', '175+ Stores')",
+      group: "content",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "badge",
+          title: "Badge",
+          fields: [
+            defineField({
+              name: "text",
+              title: "Text",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "href",
+              title: "Link URL (optional)",
+              type: "url",
+              validation: (rule) =>
+                rule.uri({ allowRelative: true, scheme: ["http", "https"] }),
+            }),
+          ],
+        }),
+      ],
+    }),
+    defineField({
       name: "announcement",
       title: "Announcement",
       type: "array",
@@ -275,6 +304,18 @@ export const header = defineType({
             defineField({
               name: "href",
               title: "Link URL",
+              type: "url",
+              validation: (rule) =>
+                rule.uri({ allowRelative: true, scheme: ["http", "https"] }),
+            }),
+            defineField({
+              name: "phone",
+              title: "Phone",
+              type: "string",
+            }),
+            defineField({
+              name: "locationLink",
+              title: "Location Link",
               type: "url",
               validation: (rule) =>
                 rule.uri({ allowRelative: true, scheme: ["http", "https"] }),

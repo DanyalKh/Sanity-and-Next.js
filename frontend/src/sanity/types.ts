@@ -668,6 +668,14 @@ export type Header = {
       _type: "image";
     };
     href?: string;
+    phone?: string;
+    locationLink?: string;
+  }>;
+  featureBadges?: Array<{
+    text?: string;
+    href?: string;
+    _type: "badge";
+    _key: string;
   }>;
   dropdownCTALabel?: string;
   dropdownCTAUrl?: string;

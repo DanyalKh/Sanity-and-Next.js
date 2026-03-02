@@ -42,7 +42,14 @@ export const LAYOUT_HEADER_QUERY = defineQuery(`*[
       alt,
       _type
     },
-    href
+    href,
+    phone,
+    locationLink
+  },
+  featureBadges[]{
+    text,
+    href,
+    _key
   },
   ctaButtons[]{
     label,
